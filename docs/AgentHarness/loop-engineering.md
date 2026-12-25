@@ -182,7 +182,7 @@ Each loop in the library follows the same structural discipline: a clear stoppin
 
 **The Loop Harness verification loop** (Istasha): scheduled repository work (CI triage, dependency updates, docs sync) runs in an isolated worktree; one Claude session stages a patch and a second Claude session verifies it against explicit criteria before shipping. Directly applies the worktrees + sub-agents primitives.
 
-**The self-improving champion loop** (Jose C. Munoz): keeps a champion prompt/policy, runs challengers on holdout cases, and promotes only when the challenger beats the champion by a defined margin without weakening must-pass checks — the same pattern used in [production evaluation frameworks](../EvaluationFrameworks/).
+**The self-improving champion loop** (Jose C. Munoz): keeps a champion prompt/policy, runs challengers on holdout cases, and promotes only when the challenger beats the champion by a defined margin without weakening must-pass checks — the same pattern used in [production evaluation frameworks](../EvaluationFrameworks/Readme.md).
 
 **The five-minute repository maintainer loop** (Peter Steinberger): wakes every five minutes, reads thread state per repository, assigns one bounded task per repository without interrupting active work, and requires tests + CI before anything lands. Implements the automations + state primitives as a production maintenance heartbeat.
 
