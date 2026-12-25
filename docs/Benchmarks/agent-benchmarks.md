@@ -170,10 +170,10 @@ A benchmark for long-horizon, objective-driven algorithm engineering, developed 
 ### AgentBench
 A comprehensive benchmark evaluating LLMs as agents across 8 distinct environments including operating systems, databases, knowledge graphs, digital card games, lateral thinking puzzles, house-holding tasks, web shopping, and web browsing.
 
-### τ-bench (Tau-bench) {#tau-bench}
+### τ-bench (Tau-bench) {: #tau-bench }
 Evaluates agents on realistic customer service scenarios requiring multi-turn conversations, policy adherence, and tool use. Tests agents' ability to follow complex business rules while serving customers effectively. One model plays a user persona while the agent navigates scenarios in domains like retail support and airline booking.
 
-### τ2-bench (Tau2-bench) {#tau2-bench}
+### τ2-bench (Tau2-bench) {: #tau2-bench }
 The successor to τ-bench, extending multi-turn evaluation to more complex and adversarial scenarios. Simulates extended, realistic conversations where agents must navigate policy edge cases, handle frustrated users, and maintain consistent behavior across many turns. Used by Anthropic internally to stress-test models through adversarial conversations, including in alignment auditing workflows.
 
 **Key Characteristics**:

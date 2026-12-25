@@ -6,6 +6,9 @@ tags: [concepts, agentic-ai]
 timestamp: 2026-07-17T00:00:00Z
 ---
 
+
+# Agent Foundational
+
 ## Definition
 
 - [AI Agents by Berkley Book](https://aima.cs.berkeley.edu/). [N8N Blog](https://blog.n8n.io/ai-agents/) on AI Agent Flows.

@@ -1,0 +1,79 @@
+name: Tests
+
+# Guards the repository conventions:
+#   - `pytest tests/` (estrutura de seções, nav, hubs de fornecedores)
+#   - `scripts/check-translation.py --all` (QA mecânico das traduções pt-BR)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'tests/**'
+      - 'translation/**'
+      - 'scripts/**'
+      - 'mkdocs.yml'
+      - 'mkdocs-pdf.yml'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'tests/**'
+      - 'translation/**'
+      - 'scripts/**'
+      - 'mkdocs.yml'
+      - 'mkdocs-pdf.yml'
+      - '.github/workflows/tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: Knowledge base structure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            tests/requirements.txt
+            requirements.txt
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tests/requirements.txt -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests/ -q
+
+  translation-qa:
+    name: Translation QA (pt-BR)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyYAML
+
+      - name: Check every translated pair
+        run: python scripts/check-translation.py --all

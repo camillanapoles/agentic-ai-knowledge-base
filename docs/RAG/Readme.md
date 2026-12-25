@@ -5,6 +5,9 @@ description: Retrieval-Augmented Generation architecture, retrieval algorithms, 
 tags: [rag, retrieval, agentic-ai]
 timestamp: 2026-07-17T00:00:00Z
 ---
+
+# RAG Overview
+
 ## RAG Architecture (Huyen, 2025)
 
 A RAG system has two core components:

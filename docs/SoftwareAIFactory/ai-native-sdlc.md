@@ -122,7 +122,7 @@ Each play pairs a leading indicator (speed of the artifact move) with a lagging 
 | Detection of drift and silent regression | Monitoring often relies on human eyes or lagging dashboards | Deterministic script + Western Electric rules on a stable metric; response tiers in version-controlled `bands.yaml` |
 | Security scan freshness | Point-in-time scans go stale as code and models both change | Recurring scheduled scans; each finding validated with confidence rating; fixes through the normal PR gate |
 
-## Anthropic FDE Methodology: Idea to Production {#anthropic-fde-methodology-idea-to-production}
+## Anthropic FDE Methodology: Idea to Production
 
 Anthropic's forward deployed engineering (FDE) team publishes a five-phase, 13-step methodology for taking a single agent from idea to live production. This operationalises the AI-native SDLC at the enterprise level, adding pre-build prioritisation gates and a sustain phase that the artifact-chain playbook does not cover in detail.
 
