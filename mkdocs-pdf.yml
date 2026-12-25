@@ -1,0 +1,48 @@
+# MkDocs configuration used ONLY to export the whole knowledge base as a
+# single PDF file (via the `mkdocs-with-pdf` plugin + WeasyPrint).
+#
+#   pip install -r requirements-pdf.txt
+#   ENABLE_PDF_EXPORT=1 mkdocs build -f mkdocs-pdf.yml
+#   → site-pdf/pdf/agentic-ai-knowledge-base.pdf
+#
+# The HTML site keeps using mkdocs.yml — nothing here changes it.
+# `INHERIT` reuses site_name, docs_dir, nav, theme and hooks from mkdocs.yml,
+# so every new page added to the nav is automatically included in the PDF.
+INHERIT: mkdocs.yml
+
+site_dir: site-pdf
+
+# The PDF build is a linear, static render: JavaScript driven plugins
+# (mermaid, glightbox) are dropped and code fences are rendered as plain
+# highlighted code blocks instead of live diagrams.
+plugins:
+  - search
+  - with-pdf:
+      # Only build the PDF when ENABLE_PDF_EXPORT=1 (the CI workflow sets it),
+      # so plain `mkdocs build -f mkdocs-pdf.yml` stays fast.
+      enabled_if_env: ENABLE_PDF_EXPORT
+      output_path: pdf/agentic-ai-knowledge-base.pdf
+      author: Ankur Kumar
+      copyright: Agentic AI Knowledge Base — Apache-2.0
+      cover: true
+      cover_title: Agentic AI Knowledge Base
+      cover_subtitle: A consolidated reference for building, deploying and operating agentic AI systems
+      cover_logo: assets/images/agentic-header.png
+      back_cover: true
+      toc_title: Table of Contents
+      toc_level: 2
+      ordered_chapter_level: 3
+      # Pages that only make sense as interactive HTML.
+      exclude_pages:
+        - 'graph/'
+
+markdown_extensions:
+  - toc:
+      permalink: false
+  - tables
+  - fenced_code
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.blocks.caption

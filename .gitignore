@@ -1,5 +1,6 @@
 _build/*
 html/*
+site-pdf/*
 .kiro/*
 .venv/*
 .hypothesis/*
