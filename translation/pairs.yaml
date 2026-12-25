@@ -1,0 +1,15 @@
+# Pares origem (inglês) -> tradução (pt-BR) verificados.
+#
+# - `source`      caminho dentro de docs/ (nunca é editado pela tradução)
+# - `translation` caminho da tradução (docs-pt-br/... no site final; os
+#                 arquivos em translation/examples/ são amostras de referência)
+# - `check`       rode `python scripts/check-translation.py --all` após editar
+version: 1
+
+pairs:
+  - source: docs/SecurityFrameworks/anthropic-sandbox-runtime.md
+    translation: translation/examples/anthropic-sandbox-runtime.pt-BR.md
+    status: reference
+    notes: >-
+      Amostra canônica do framework: tabelas, bloco de código, links e termos
+      keep_en em inglês. Usada como few-shot do prompt do tradutor.

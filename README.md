@@ -278,6 +278,24 @@ ENABLE_PDF_EXPORT=1 mkdocs build -f mkdocs-pdf.yml
 > WeasyPrint needs Pango, Cairo and GDK-PixBuf installed at the OS level.
 > On Debian/Ubuntu: `sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libcairo2 libffi-dev`.
 
+## Tradução pt-BR
+
+A tradução do knowledge base para português segue um framework normativo, versionado junto com o conteúdo:
+
+| Documento | Para quê |
+|---|---|
+| [`translation/README.md`](translation/README.md) | Regras por elemento (títulos, tabelas, código, links), estilo, QA e definição de pronto |
+| [`translation/glossary.yaml`](translation/glossary.yaml) | Base terminológica: o que fica em inglês (`agent`, `harness`, `prompt`, `RAG`…), o que é traduzido e o que é proibido |
+| [`translation/prompt-pt-BR.md`](translation/prompt-pt-BR.md) | Prompt do tradutor (sistema + tarefa + autorrevisão) |
+| [`scripts/check-translation.py`](scripts/check-translation.py) | QA mecânico: estrutura, código, links, frontmatter e glossário |
+
+Regra central: **traduz-se o texto, não o domínio** — termos técnicos consagrados ficam em inglês, e
+comentários de código são sempre traduzidos enquanto o código permanece intocado.
+
+```bash
+python scripts/check-translation.py --all   # valida todos os pares de translation/pairs.yaml
+```
+
 ## Contributing
 
 We welcome contributions from the community! This knowledge base is designed to be a living resource that evolves with the rapidly advancing field of agentic AI.

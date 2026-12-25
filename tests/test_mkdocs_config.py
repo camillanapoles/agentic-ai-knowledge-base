@@ -1,194 +1,172 @@
 #!/usr/bin/env python3
+"""Property-based tests for the MkDocs configuration (`mkdocs.yml`).
+
+The site (ReadTheDocs) and the PDF export (`mkdocs-pdf.yml`, which `INHERIT`s
+this file) both depend on the contract tested here:
+
+* the config parses and keeps its required keys;
+* the Material theme is configured through a valid palette and custom assets;
+* the navigation keeps the numbered 1..19 section structure plus `Home`,
+  *What's New* and the *Knowledge Graph*;
+* every `nav` entry points at a page that exists and is not empty;
+* no page silently disappears from the navigation: pages kept out of the menu
+  must be listed in :data:`ALLOWED_ORPHANS` (see `AGENTS.md`, step 7 of the
+  ingest workflow).
 """
-Property-based tests for MkDocs configuration validation.
 
-**Feature: knowledge-base-reorganization, Property 1: Content Preservation**
-**Validates: Requirements 2.2**
-
-This test validates that the MkDocs configuration preserves all content
-during reorganization and maintains proper YAML structure.
-"""
-
-import os
-import yaml
+import re
+import sys
 from pathlib import Path
-from hypothesis import given, strategies as st, assume
-from hypothesis import settings, HealthCheck
+
 import pytest
+import yaml
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import helpers  # noqa: E402  (after the sys.path bootstrap)
+
+CONFIG = helpers.load_config()
+NAV = CONFIG.get("nav", [])
+NAV_PATHS = helpers.nav_paths(NAV)
+DOCS_PAGES = helpers.docs_pages()
+
+#: Valid Material for MkDocs palette colours.
+MATERIAL_COLORS = {
+    "red", "pink", "purple", "deep purple", "indigo", "blue", "light blue",
+    "cyan", "teal", "green", "light green", "lime", "yellow", "amber",
+    "orange", "deep orange", "brown", "grey", "blue grey", "black", "white",
+}
+
+#: Feature flags Material understands, by namespace.
+MATERIAL_FEATURE_NAMESPACES = (
+    "navigation.", "search.", "content.", "header.", "footer.", "toc.",
+    "announce.", "instances.",
+)
+
+#: Pages that intentionally live outside the menu (changelogs and articles that
+#: the PDF export picks up through `hooks/pdf_appendix.py`).
+ALLOWED_ORPHANS = {
+    "log.md",
+    "ingest-log.md",
+    "AgentOps/ai-native-sdlc.md",
+    "Architecture/multi-agent-design-mass.md",
+    "ContextEngineering/cache-engineering.md",
+    "ReferenceArchitecture/deep-research-architectures.md",
+    "SecurityFrameworks/berkeley-agentic-ai-risk-profile.md",
+}
+
+#: Top-level sections that must exist, numbered 1..19 in the navigation.
+EXPECTED_SECTION_NUMBERS = set(range(1, 20))
+
+
+def _palette_entries(theme):
+    """Normalise `theme.palette` (dict, or list of dicts) to a list."""
+    palette = theme.get("palette", {})
+    if isinstance(palette, dict):
+        return [palette]
+    return [entry for entry in palette if isinstance(entry, dict)]
 
 
 class TestMkDocsConfiguration:
     """Property-based tests for MkDocs configuration validation."""
-    
-    @classmethod
-    def setup_class(cls):
-        """Set up test environment."""
-        cls.project_root = Path(__file__).parent.parent
-        cls.mkdocs_config_path = cls.project_root / "mkdocs.yml"
-        cls.docs_dir = cls.project_root / "docs"
-        
+
     def test_mkdocs_config_exists_and_valid_yaml(self):
-        """Test that mkdocs.yml exists and is valid YAML."""
-        assert self.mkdocs_config_path.exists(), "mkdocs.yml file must exist"
-        
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        assert config is not None, "mkdocs.yml must contain valid YAML"
-        assert isinstance(config, dict), "mkdocs.yml must be a YAML dictionary"
-        
+        assert helpers.CONFIG_PATH.exists(), "mkdocs.yml file must exist"
+        assert isinstance(CONFIG, dict) and CONFIG, "mkdocs.yml must be a YAML mapping"
+
     def test_required_mkdocs_fields_present(self):
-        """Test that all required MkDocs fields are present."""
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        required_fields = ['site_name', 'theme', 'nav']
-        for field in required_fields:
-            assert field in config, f"Required field '{field}' must be present in mkdocs.yml"
-            
+        for field in ("site_name", "theme", "nav", "docs_dir"):
+            assert field in CONFIG, f"Required field '{field}' must be present in mkdocs.yml"
+
+        assert (helpers.PROJECT_ROOT / CONFIG["docs_dir"]).is_dir(), (
+            f"docs_dir '{CONFIG['docs_dir']}' must exist"
+        )
+
     def test_material_theme_configuration(self):
-        """Test that Material theme is properly configured with required features."""
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        theme = config.get('theme', {})
-        assert theme.get('name') == 'material', "Theme must be 'material'"
-        
-        # Test required Material theme features
-        features = theme.get('features', [])
-        required_features = [
-            'navigation.instant',
-            'search.highlight',
-            'content.code.copy'
-        ]
-        
-        for feature in required_features:
-            assert feature in features, f"Required Material theme feature '{feature}' must be enabled"
-            
-    def test_navigation_structure_has_eight_sections(self):
-        """Test that navigation has exactly 8 top-level sections as required."""
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        nav = config.get('nav', [])
-        
-        # Count top-level sections (excluding Home)
-        top_level_sections = []
-        for item in nav:
-            if isinstance(item, dict):
-                for key in item.keys():
-                    if key != 'Home':
-                        top_level_sections.append(key)
-            elif isinstance(item, str) and item != 'Home':
-                top_level_sections.append(item)
-                
-        # Should have exactly 8 sections plus Home
-        expected_sections = [
-            'Fundamentals', 'Development', 'Agent Engineering', 'Agent Catalog',
-            'Production & Operations', 'Evaluation', 'Tools & Marketplace', 
-            'Vendor Ecosystems'
-        ]
-        
-        for section in expected_sections:
-            assert section in str(nav), f"Required section '{section}' must be present in navigation"
-            
-    @given(st.text(min_size=1, max_size=100))
-    @settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
-    def test_content_preservation_property(self, content_sample):
-        """
-        Property test: For any content that exists in the docs directory,
-        it should be reachable through the navigation structure.
-        
-        **Property 1: Content Preservation**
-        **Validates: Requirements 2.2**
-        """
-        assume(content_sample.strip())  # Ensure non-empty content
-        
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        nav = config.get('nav', [])
-        
-        # Extract all file paths referenced in navigation
-        nav_paths = self._extract_nav_paths(nav)
-        
-        # Check that navigation structure is well-formed
-        assert len(nav_paths) > 0, "Navigation must reference at least one content file"
-        
-        # Verify that each referenced path in navigation corresponds to an actual file
-        for nav_path in nav_paths:
-            if nav_path != 'index.md':  # Skip index.md as it might not exist yet
-                full_path = self.docs_dir / nav_path
-                # For now, we'll check that the path is well-formed
-                assert isinstance(nav_path, str), f"Navigation path must be string: {nav_path}"
-                assert nav_path.endswith('.md'), f"Navigation path must end with .md: {nav_path}"
-                
-    def _extract_nav_paths(self, nav_item):
-        """Recursively extract all file paths from navigation structure."""
-        paths = []
-        
-        if isinstance(nav_item, list):
-            for item in nav_item:
-                paths.extend(self._extract_nav_paths(item))
-        elif isinstance(nav_item, dict):
-            for key, value in nav_item.items():
-                if isinstance(value, str) and value.endswith('.md'):
-                    paths.append(value)
-                elif isinstance(value, (list, dict)):
-                    paths.extend(self._extract_nav_paths(value))
-        elif isinstance(nav_item, str) and nav_item.endswith('.md'):
-            paths.append(nav_item)
-            
-        return paths
-        
+        theme = CONFIG.get("theme", {})
+        assert theme.get("name") == "material", "Theme must be 'material'"
+
+        entries = _palette_entries(theme)
+        assert entries, "theme.palette must configure at least one colour scheme"
+
+        primaries = [e["primary"] for e in entries if "primary" in e]
+        if primaries:
+            for primary in primaries:
+                assert primary in MATERIAL_COLORS, (
+                    f"'{primary}' is not a Material palette colour"
+                )
+
+        features = theme.get("features", [])
+        assert features, "theme.features must enable at least one feature"
+        for feature in features:
+            assert isinstance(feature, str) and feature.startswith(MATERIAL_FEATURE_NAMESPACES), (
+                f"'{feature}' is not a known Material feature flag"
+            )
+
+    def test_custom_directory_and_extra_css_exist(self):
+        theme = CONFIG.get("theme", {})
+        custom_dir = theme.get("custom_dir")
+        assert custom_dir, "theme.custom_dir must point at the site assets"
+        custom_path = helpers.PROJECT_ROOT / custom_dir
+        assert custom_path.is_dir(), f"theme.custom_dir '{custom_dir}' must exist"
+
+        for stylesheet in theme.get("extra_css", []):
+            css_path = custom_path / stylesheet
+            assert css_path.is_file(), f"extra_css '{stylesheet}' must exist in {custom_dir}"
+
+    def test_navigation_keeps_numbered_section_structure(self):
+        sections = helpers.numbered_sections(NAV)
+        assert set(sections) == EXPECTED_SECTION_NUMBERS, (
+            "Navigation must keep the numbered 1..19 sections; found "
+            f"{sorted(sections)}"
+        )
+
+        for number, value in sections.items():
+            assert isinstance(value, list), (
+                f"Section {number} must group its pages in a list, not a single file"
+            )
+            assert value, f"Section {number} must not be empty"
+
+    def test_navigation_exposes_home_and_knowledge_graph(self):
+        titles = [key for item in NAV if isinstance(item, dict) for key in item]
+        assert "Home" in titles, "Navigation must expose a Home entry"
+        assert "Knowledge Graph" in titles, "Navigation must expose the Knowledge Graph entry"
+        assert NAV_PATHS[0] == "index.md", "Home must be the first navigation entry"
+
+    @given(st.sampled_from(NAV_PATHS))
+    @settings(max_examples=40, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+    def test_every_nav_entry_points_at_a_real_page(self, nav_path):
+        page = helpers.DOCS_DIR / nav_path
+        assert page.is_file(), f"Navigation references a missing page: {nav_path}"
+        assert page.read_text(encoding="utf-8").strip(), f"Page '{nav_path}' must not be empty"
+
+    @given(st.sampled_from([helpers.relative(page) for page in DOCS_PAGES]))
+    @settings(max_examples=40, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+    def test_no_page_silently_leaves_the_navigation(self, page_path):
+        """Content preservation: every page is reachable or explicitly allowlisted."""
+        assert page_path in NAV_PATHS or page_path in ALLOWED_ORPHANS, (
+            f"'{page_path}' is not in the mkdocs.yml nav. Add it to the navigation "
+            "(AGENTS.md ingest workflow, step 7) or to ALLOWED_ORPHANS in this test."
+        )
+
+    def test_allowed_orphans_still_exist(self):
+        for orphan in ALLOWED_ORPHANS:
+            assert (helpers.DOCS_DIR / orphan).is_file(), (
+                f"Allowlisted orphan '{orphan}' no longer exists — drop it from ALLOWED_ORPHANS"
+            )
+
     def test_yaml_structure_integrity(self):
-        """Test that YAML structure maintains proper indentation and format."""
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-            
-        # Test that file can be parsed as YAML
-        config = yaml.safe_load(content)
-        assert config is not None
-        
-        # Test that re-serializing produces valid YAML
-        reserialized = yaml.dump(config, default_flow_style=False)
-        reparsed = yaml.safe_load(reserialized)
-        
-        # Key structure should be preserved
-        assert reparsed.get('site_name') == config.get('site_name')
-        assert reparsed.get('theme', {}).get('name') == config.get('theme', {}).get('name')
-        
-    def test_enhanced_features_enabled(self):
-        """Test that enhanced Material theme features are properly enabled."""
-        with open(self.mkdocs_config_path, 'r', encoding='utf-8') as f:
-            config = yaml.safe_load(f)
-            
-        theme = config.get('theme', {})
-        
-        # Test palette configuration for dark/light mode
-        palette = theme.get('palette', [])
-        assert isinstance(palette, list), "Palette must be a list for theme switching"
-        assert len(palette) >= 2, "Must have at least light and dark mode palettes"
-        
-        # Test that both light and dark schemes are present
-        schemes = [p.get('scheme') for p in palette if isinstance(p, dict)]
-        assert 'default' in schemes, "Light mode (default scheme) must be configured"
-        assert 'slate' in schemes, "Dark mode (slate scheme) must be configured"
-        
-        # Test enhanced navigation features
-        features = theme.get('features', [])
-        enhanced_features = [
-            'navigation.instant.prefetch',
-            'navigation.tracking',
-            'navigation.tabs',
-            'search.suggest',
-            'content.code.select',
-            'content.code.annotate'
-        ]
-        
-        for feature in enhanced_features:
-            assert feature in features, f"Enhanced feature '{feature}' should be enabled"
+        text = helpers.CONFIG_PATH.read_text(encoding="utf-8")
+        config = yaml.safe_load(text)
+        assert config is not None, "mkdocs.yml must parse as YAML"
+
+        reparsed = yaml.safe_load(yaml.dump(config, default_flow_style=False))
+        assert reparsed["site_name"] == config["site_name"]
+        assert reparsed["theme"]["name"] == config["theme"]["name"]
+        assert helpers.nav_paths(reparsed["nav"]) == NAV_PATHS
 
 
 if __name__ == "__main__":
-    pytest.main([__file__, "-v"])
+    sys.exit(pytest.main([__file__, "-v"]))

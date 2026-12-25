@@ -81,6 +81,9 @@ mkdocs-pdf.yml                      # PDF export config — INHERITs mkdocs.yml,
 requirements-pdf.txt                # Pinned toolchain for the PDF export (mkdocs-with-pdf + WeasyPrint)
 .github/workflows/build-docs-pdf.yml # CI: renders the whole wiki to a downloadable PDF
 hooks/pdf_appendix.py               # PDF-only hook: appends every page missing from nav to the PDF
+tests/                              # pytest suite: section completeness, nav, vendor hubs
+translation/                        # pt-BR translation framework (README, glossary, prompt, pairs)
+scripts/check-translation.py        # mechanical QA for every translated pair
 ```
 
 **PDF export.** `.github/workflows/build-docs-pdf.yml` renders the entire wiki into a single PDF with
@@ -500,6 +503,34 @@ To backfill frontmatter on any files that are missing it (e.g., after pulling ne
 - Omit OKF frontmatter from concept pages — every non-reserved `.md` file must have a `type` field (see the **OKF Compliance** section).
 - Rename existing files or directories without explicit user instruction.
 - Push to remote or commit without explicit user instruction.
+
+---
+
+## Tradução pt-BR
+
+Toda tradução — humana ou por agente — segue [`translation/README.md`](translation/README.md), que é
+normativo, e usa [`translation/glossary.yaml`](translation/glossary.yaml) como base terminológica.
+Resumo das regras que não podem ser quebradas:
+
+1. **Traduza o texto, não o domínio.** `agent`, `harness`, `prompt`, `token`, `RAG`, `fine-tuning`,
+   `benchmark`, `sandbox` etc. permanecem em inglês (lista `keep_en` do glossário).
+2. **Código não se traduz; comentário de código sempre se traduz** — mantendo o marcador (`#`,
+   `//`, `--`, `<!-- -->`) e sem criar nem apagar comentários.
+3. **Links, âncoras, paths e nomes de arquivo são intocáveis**; traduz-se só o rótulo visível.
+4. **Frontmatter:** traduza apenas `title` e `description`; `type`, `tags` e `timestamp` ficam
+   byte a byte.
+5. **Espelho de caminhos:** `docs/X/y.md` ⇄ `docs-pt-br/X/y.md`, sem renomear nada.
+6. **Nada se perde e nada se inventa:** mesmas seções, tabelas, listas, imagens e blocos de código.
+
+Antes de dar uma página como traduzida:
+
+```bash
+python scripts/check-translation.py docs/X/y.md docs-pt-br/X/y.md   # precisa sair OK
+```
+
+e registre o par em `translation/pairs.yaml`. O prompt do tradutor está em
+[`translation/prompt-pt-BR.md`](translation/prompt-pt-BR.md); a amostra canônica, em
+[`translation/examples/`](translation/examples/).
 
 ---
 

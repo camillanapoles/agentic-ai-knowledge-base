@@ -1,0 +1,247 @@
+# Base terminológica do framework de tradução pt-BR.
+#
+# Consumida por:
+#   - translation/prompt-pt-BR.md      (contrato do tradutor)
+#   - scripts/check-translation.py     (QA mecânico: regras 7 e 8)
+#
+# Regras:
+#   1. Toda entrada é uma decisão, não uma sugestão. Se mudar, mude também o
+#      texto já traduzido (grep pelo termo) na mesma PR.
+#   2. `keep_en` e `keep_en_gloss` devem aparecer na tradução exatamente com a
+#      grafia listada em `en`.
+#   3. `avoid` não pode aparecer na tradução — o checker reprova.
+#   4. Termo novo recorrente (>= 3 páginas) entra aqui ANTES da terceira tradução.
+
+version: 1
+updated: '2026-12-25'
+
+# ---------------------------------------------------------------------------
+# 1. Permanecem em inglês, sem glosa, sem itálico.
+# ---------------------------------------------------------------------------
+keep_en:
+  # Conceitos de agência
+  - agent
+  - agents
+  - multi-agent
+  - subagent
+  - harness
+  - scratchpad
+  - planner
+  - executor
+  - orchestration
+  - orchestrator
+  - tool calling
+  - function calling
+  - reasoning
+  - reflection
+  - self-consistency
+  - chain-of-thought
+  - ReAct
+  - rollout
+
+  # Modelos e dados
+  - LLM
+  - SLM
+  - foundation model
+  - token
+  - context window
+  - prompt
+  - prompt engineering
+  - prompt injection
+  - jailbreak
+  - embedding
+  - vector store
+  - fine-tuning
+  - checkpoint
+  - dataset
+  - chunking
+  - retriever
+  - reranking
+  - RAG
+  - GraphRAG
+  - knowledge graph
+  - inference
+
+  # Avaliação
+  - benchmark
+  - leaderboard
+  - eval
+  - evals
+  - testbed
+  - holdout
+
+  # Engenharia e operação
+  - framework
+  - runtime
+  - pipeline
+  - workflow
+  - gateway
+  - sandbox
+  - guardrails
+  - deploy
+  - rollout
+  - feature flag
+  - tracing
+  - span
+  - telemetry
+  - zero-shot
+  - few-shot
+  - red teaming
+  - blue team
+  - production-ready
+  - research preview
+
+# ---------------------------------------------------------------------------
+# 2. Permanecem em inglês + glosa em português na PRIMEIRA ocorrência da página.
+# ---------------------------------------------------------------------------
+keep_en_gloss:
+  - en: harness
+    gloss: estrutura de execução
+  - en: fine-tuning
+    gloss: ajuste fino
+  - en: guardrails
+    gloss: trilhos de proteção
+  - en: rollout
+    gloss: implantação progressiva
+  - en: scratchpad
+    gloss: rascunho de trabalho
+  - en: throughput
+    gloss: vazão
+  - en: self-hosted
+    gloss: auto-hospedado
+  - en: tool calling
+    gloss: chamada de ferramentas
+  - en: knowledge graph
+    gloss: grafo de conhecimento
+  - en: holdout
+    gloss: conjunto reservado
+  - en: feature flag
+    gloss: chave de funcionalidade
+  - en: canary
+    gloss: liberação canário
+
+# ---------------------------------------------------------------------------
+# 3. Sempre traduzidos, com ESTE equivalente (consistência > elegância).
+# ---------------------------------------------------------------------------
+translate:
+  - en: application
+    pt: aplicação
+  - en: library
+    pt: biblioteca
+  - en: security
+    pt: segurança
+  - en: governance
+    pt: governança
+  - en: latency
+    pt: latência
+  - en: model
+    pt: modelo
+  - en: deployment
+    pt: implantação
+  - en: environment
+    pt: ambiente
+  - en: cost
+    pt: custo
+  - en: feature
+    pt: recurso
+  - en: capability
+    pt: capacidade
+  - en: requirement
+    pt: requisito
+  - en: architecture
+    pt: arquitetura
+  - en: pattern
+    pt: padrão
+  - en: overview
+    pt: visão geral
+  - en: key features
+    pt: principais recursos
+  - en: best practices
+    pt: melhores práticas
+  - en: getting started
+    pt: primeiros passos
+  - en: use case
+    pt: caso de uso
+  - en: trade-off
+    pt: trade-off   # consagrado; "compromisso" perde o sentido técnico
+  - en: reliability
+    pt: confiabilidade
+  - en: scalability
+    pt: escalabilidade
+  - en: resilience
+    pt: resiliência
+  - en: compliance
+    pt: conformidade
+  - en: audit
+    pt: auditoria
+  - en: policy
+    pt: política
+  - en: scope
+    pt: escopo
+  - en: roadmap
+    pt: roteiro
+  - en: research
+    pt: pesquisa
+  - en: paper
+    pt: artigo
+  - en: memory
+    pt: memória
+  - en: context
+    pt: contexto
+  - en: team
+    pt: equipe
+  - en: developer
+    pt: desenvolvedor
+  - en: customer
+    pt: cliente
+  - en: vendor
+    pt: fornecedor
+  - en: agentic
+    pt: agêntico / agêntica
+  - en: agentic AI
+    pt: IA agêntica
+  - en: observability
+    pt: observabilidade
+  - en: harness engineering
+    pt: engenharia de harness
+
+# ---------------------------------------------------------------------------
+# 4. Proibidos na tradução (anglicismo evitável, vício de estilo ou imprecisão).
+# ---------------------------------------------------------------------------
+avoid:
+  - term: alavancar
+    use: aproveitar, usar, tirar proveito de
+  - term: deployar
+    use: fazer o deploy, implantar
+  - term: startar
+    use: iniciar, subir
+  - term: performar
+    use: ter desempenho, performar
+  - term: através de
+    use: por meio de, com, via
+  - term: robusto
+    use: descreva o que é resiliente/escalável (palavra vaga)
+  - term: solução
+    use: nomeie o que a solução faz (palavra vaga)
+  - term: no mundo de hoje
+    use: (remover — enchimento)
+  - term: é importante notar que
+    use: (remover — enchimento)
+  - term: vamos estar
+    use: gerundismo — use o presente do indicativo
+  - term: estará fazendo
+    use: gerundismo — use o presente do indicativo
+  - term: iremos estar
+    use: gerundismo — use o presente do indicativo
+  - term: de forma a
+    use: para
+  - term: no sentido de
+    use: para
+  - term: fazer uso de
+    use: usar
+  - term: realizar o download
+    use: baixar
+  - term: endereço de email
+    use: e-mail
+  - term: expertise
+    use: experiência, conhecimento técnico
