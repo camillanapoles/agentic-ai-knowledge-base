@@ -67,12 +67,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -117,6 +117,7 @@ jobs:
           fi
 
       - name: Verify PDF output
+        id: pdf_meta
         run: |
           set -euo pipefail
           if [ ! -f "$PDF_PATH" ]; then
@@ -142,6 +143,9 @@ jobs:
           if size_mb < 0.5:
               sys.exit(f'::error::Only {size_mb:.2f} MB — the export looks empty')
 
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
+              fh.write(f'pages={pages}\nsize_mb={size_mb:.1f}\n')
+
           summary = os.environ['GITHUB_STEP_SUMMARY']
           with open(summary, 'a', encoding='utf-8') as fh:
               fh.write('### Documentation PDF\n\n')
@@ -151,7 +155,7 @@ jobs:
           PY
 
       - name: Upload PDF artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: agentic-ai-knowledge-base-pdf
           path: ${{ env.PDF_PATH }}
@@ -164,12 +168,14 @@ jobs:
           (github.event_name != 'workflow_dispatch' || inputs.publish)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PDF_PAGES: ${{ steps.pdf_meta.outputs.pages }}
+          PDF_SIZE_MB: ${{ steps.pdf_meta.outputs.size_mb }}
         run: |
           set -euo pipefail
           mkdir -p release-payload
           cp "$PDF_PATH" "release-payload/${PDF_FILE}"
 
-          NOTES="Automatically generated PDF of the full knowledge base (main @ ${GITHUB_SHA::7}).
+          NOTES="Automatically generated PDF of the full knowledge base (main @ ${GITHUB_SHA::7}) — ${PDF_PAGES} pages, ${PDF_SIZE_MB} MB.
           Built with [mkdocs-with-pdf](https://github.com/orzih/mkdocs-with-pdf) from \`mkdocs-pdf.yml\`.
           Direct download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${PDF_FILE}"
 
