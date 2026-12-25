@@ -67,12 +67,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -101,7 +101,20 @@ jobs:
       - name: Build PDF
         env:
           ENABLE_PDF_EXPORT: '1'
-        run: mkdocs build -f mkdocs-pdf.yml
+        run: |
+          set -o pipefail
+          mkdocs build -f mkdocs-pdf.yml 2>&1 | tee pdf-build.log
+
+      # The build is long; on failure surface the tail of the log as annotations
+      # so the error is visible without downloading the full run log.
+      - name: Surface build errors
+        if: failure()
+        run: |
+          if [ -f pdf-build.log ]; then
+            tail -n 10 pdf-build.log | while IFS= read -r line; do
+              printf '::error title=PDF build::%s\n' "$(printf '%s' "$line" | cut -c1-900)"
+            done
+          fi
 
       - name: Verify PDF output
         run: |
