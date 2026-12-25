@@ -151,7 +151,7 @@ jobs:
           PY
 
       - name: Upload PDF artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: agentic-ai-knowledge-base-pdf
           path: ${{ env.PDF_PATH }}
