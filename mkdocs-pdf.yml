@@ -32,9 +32,18 @@ plugins:
       toc_title: Table of Contents
       toc_level: 2
       ordered_chapter_level: 3
-      # Pages that only make sense as interactive HTML.
+      # The Knowledge Graph page is 100% JavaScript (D3 force layout): WeasyPrint
+      # would print an empty box, so it is the only page skipped. Remove this
+      # block if you want it in the PDF anyway.
       exclude_pages:
         - 'graph/'
+
+# `hooks` replaces the inherited list, so both hooks are listed:
+#   graph_hook.py    — builds docs/graph-data.json (from mkdocs.yml)
+#   pdf_appendix.py  — appends every page missing from the nav to the PDF
+hooks:
+  - hooks/graph_hook.py
+  - hooks/pdf_appendix.py
 
 markdown_extensions:
   - toc:

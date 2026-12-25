@@ -45,7 +45,7 @@ Based on Gartner's research, organizations should focus on:
 - **Section 11**: Agentic AI Security - Risk management frameworks
 - **Section 16**: AI Agents Best Practices - Enterprise implementation guidance
 
-## Emerging Market Quadrant for No-Code Agent Builders — Startup Vendors (May 2026)
+## Emerging Market Quadrant for No-Code Agent Builders — Startup Vendors (May 2026) {#gartner-no-code-quadrant}
 
 Gartner's May 2026 quadrant maps startup vendors in the no-code agent builder space across two axes: **Potential to Execute** (vertical) and **Potential for Market Disruption** (horizontal). The quadrant is segmented into four tiers: Pace Setters, Market Shapers, Specialists, and Pioneers.
 

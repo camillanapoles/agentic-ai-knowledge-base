@@ -131,6 +131,7 @@ An open-source AI evaluation and observability framework (Apache 2.0) designed f
 
 **Best For**: Teams needing a comprehensive, self-hostable, open-source evaluation framework that spans both LLM/agent evals and classical ML monitoring in one tool
 
+### Harbor
 
 **Resource**: [harborframework.com](https://www.harborframework.com) | [GitHub — harbor-framework/harbor](https://github.com/harbor-framework/harbor)
 

@@ -265,7 +265,7 @@ The whole knowledge base is exported as **one searchable PDF** (cover, numbered 
 | **Run history / manual build** | [Build Docs PDF](https://github.com/camillanapoles/agentic-ai-knowledge-base/actions/workflows/build-docs-pdf.yml) → **Run workflow** |
 | **Per-run artifact** | Actions → *Build Docs PDF* → pick a run → **Artifacts** → `agentic-ai-knowledge-base-pdf` (kept 90 days) |
 
-The PDF is generated with [**mkdocs-with-pdf**](https://github.com/orzih/mkdocs-with-pdf) (WeasyPrint) from [`mkdocs-pdf.yml`](mkdocs-pdf.yml), which `INHERIT`s the navigation, theme and hooks from [`mkdocs.yml`](mkdocs.yml) — so every page added to the nav is automatically included in the PDF. Interactive-only pages (the knowledge graph) are skipped, and Mermaid diagrams render as plain code blocks.
+The PDF is generated with [**mkdocs-with-pdf**](https://github.com/orzih/mkdocs-with-pdf) (WeasyPrint) from [`mkdocs-pdf.yml`](mkdocs-pdf.yml), which `INHERIT`s the navigation, theme and hooks from [`mkdocs.yml`](mkdocs.yml). **Every `.md` file under `docs/` is exported** — pages that are not in the site navigation are appended automatically to an *Appendix* by [`hooks/pdf_appendix.py`](hooks/pdf_appendix.py), so nothing is silently dropped. The only exception is the interactive Knowledge Graph, which is 100% JavaScript and would print as an empty box; Mermaid diagrams render as plain code blocks.
 
 Build it locally:
 

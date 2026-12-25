@@ -11,7 +11,7 @@ timestamp: 2026-07-17T00:00:00Z
 
 SaaS no-code workflow solutions provide user-friendly, cloud-based platforms that enable non-technical users to create, deploy, and manage automated workflows without writing code. These platforms focus on ease of use, rapid deployment, and broad integration capabilities.
 
-**Market landscape (May 2026):** Gartner's Emerging Market Quadrant for No-Code Agent Builders places **Glean** and **Pipefy** as Market Shapers (highest execution + disruption potential), **WRITER** and **n8n** as Pace Setters, and a cluster of Specialists including Sema4.ai, Tines, Relay.app, Botpress, and Ema. See [Gartner's Perspective — Maturity Models](../MaturityModels/gartner.md#emerging-market-quadrant-for-no-code-agent-builders--startup-vendors-may-2026) for the full vendor placement breakdown.
+**Market landscape (May 2026):** Gartner's Emerging Market Quadrant for No-Code Agent Builders places **Glean** and **Pipefy** as Market Shapers (highest execution + disruption potential), **WRITER** and **n8n** as Pace Setters, and a cluster of Specialists including Sema4.ai, Tines, Relay.app, Botpress, and Ema. See [Gartner's Perspective — Maturity Models](../MaturityModels/gartner.md#gartner-no-code-quadrant) for the full vendor placement breakdown.
 
 ## Major SaaS No-code Platforms
 

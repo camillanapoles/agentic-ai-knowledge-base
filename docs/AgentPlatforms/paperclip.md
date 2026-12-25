@@ -178,7 +178,7 @@ Paperclip sits one layer above individual agents — it is the company operating
 - [Production Best Practices — Cost Management](../ProductionBestPractices/cost-management.md)
 - [Production Best Practices — Security](../ProductionBestPractices/security.md)
 - [Agent Memory Solutions](../AgentMemory/solutions.md)
-- [SKILL.md Standard](../Standards/skill-md.md)
+- [SKILLS.md Standard](../Standards/skills.md)
 
 ## References
 

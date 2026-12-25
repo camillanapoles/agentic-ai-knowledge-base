@@ -80,12 +80,15 @@ mkdocs.yml                          # Site nav — agent updates when pages are 
 mkdocs-pdf.yml                      # PDF export config — INHERITs mkdocs.yml, no nav edits needed
 requirements-pdf.txt                # Pinned toolchain for the PDF export (mkdocs-with-pdf + WeasyPrint)
 .github/workflows/build-docs-pdf.yml # CI: renders the whole wiki to a downloadable PDF
+hooks/pdf_appendix.py               # PDF-only hook: appends every page missing from nav to the PDF
 ```
 
 **PDF export.** `.github/workflows/build-docs-pdf.yml` renders the entire wiki into a single PDF with
 [`mkdocs-with-pdf`](https://github.com/orzih/mkdocs-with-pdf) (WeasyPrint), uploads it as a build artifact and
 refreshes the public asset on the rolling `docs-pdf` release. Because `mkdocs-pdf.yml` uses `INHERIT: mkdocs.yml`,
-adding a page to the nav is all that is needed — never edit the PDF config just to add content.
+never edit the PDF config just to add content: `hooks/pdf_appendix.py` picks up every `.md` file in `docs/` that is not
+in the `nav` (dedicated articles, `log.md`, `ingest-log.md`, …) and appends it to the PDF under *Appendix — pages
+outside the main navigation*. The HTML site navigation stays exactly as authored in `mkdocs.yml`.
 
 ---
 

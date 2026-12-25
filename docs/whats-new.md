@@ -27,7 +27,7 @@
 
 ## 2026-12-14
 
-- **[Agent Memory](AgentMemory/knowledge-graph-memory.md)** — Added five new sections to Knowledge Graph Memory: hypergraphs, spectral graph theory, ontology standards (RDF/OWL/SKOS/JSON-LD/SPARQL), graph database landscape, and a build-your-own six-step pipeline. Source: [The Memory Layer — Safi Shamsi](raw/the-memory-layer.pdf)
+- **[Agent Memory](AgentMemory/knowledge-graph-memory.md)** — Added five new sections to Knowledge Graph Memory: hypergraphs, spectral graph theory, ontology standards (RDF/OWL/SKOS/JSON-LD/SPARQL), graph database landscape, and a build-your-own six-step pipeline. Source: *The Memory Layer* — Safi Shamsi (PDF, `raw/`)
 - **[Agent Harness](AgentHarness/loop-engineering.md)** — Added the Loop Pattern Library: 85 loops across four categories with structural pattern table and six-primitive mapping. Source: [Forward Future Loop Library](https://signals.forwardfuture.com/loop-library/)
 - **[Tech Stack](AgenticTechStack/semantic-data-layer-radar.md)** — Added JanusGraph to the Semantic Data Layer Radar and Tech Stack index. Source: [JanusGraph](https://janusgraph.org/)
 - **[Tech Stack](AgenticTechStack/open-metadata.md)** — New page: OpenMetadata open-source context platform. Source: [OpenMetadata](https://open-metadata.org/)
@@ -51,7 +51,7 @@
 
 ## 2026-10-30
 
-- **[Agent Memory](AgentMemory/knowledge-graph-memory.md)** — New page: Knowledge Graph Memory — Goldfish Problem, graph types, confidence system, GraphRAG/HybridRAG, Graphify, and neurosymbolic AI. Source: [The Memory Layer — Safi Shamsi](raw/the-memory-layer.pdf)
+- **[Agent Memory](AgentMemory/knowledge-graph-memory.md)** — New page: Knowledge Graph Memory — Goldfish Problem, graph types, confidence system, GraphRAG/HybridRAG, Graphify, and neurosymbolic AI. Source: *The Memory Layer* — Safi Shamsi (PDF, `raw/`)
 - **[Context Engineering](ContextEngineering/cache-engineering.md)** — New page: Cache Engineering for Agents — cache-aware scheduling, semantic caching, and cost tradeoffs. Source: [arXiv:2610.28577](https://arxiv.org/abs/2610.28577)
 - **[Tech Stack](AgenticTechStack/README.md)** — Added Lightpanda headless browser to Web Search & Data Extraction and Agent Harness sandboxes. Source: [lightpanda-io/browser](https://github.com/lightpanda-io/browser)
 
@@ -135,7 +135,7 @@
 
 ## 2026-07-10
 
-- **[Agent Memory](AgentMemory/functional-tiers.md)** — Added AWS Agent Memory Systems module: working memory, episodic, semantic, and procedural memory patterns with AgentCore mapping. Source: [AWS Marketplace Module 7](raw/awsmp-building-agentic-systems-module-7.pdf)
+- **[Agent Memory](AgentMemory/functional-tiers.md)** — Added AWS Agent Memory Systems module: working memory, episodic, semantic, and procedural memory patterns with AgentCore mapping. Source: *AWS Marketplace — Building Agentic Systems, Module 7* (PDF, `raw/`)
 
 ## 2026-07-06
 
@@ -296,4 +296,4 @@
 
 ## 2025-12-04
 
-- **[Concepts](Concepts/ai-engineering.md) / [Evaluation](EvaluationFrameworks/ai-as-judge.md) / [Architecture](ReferenceArchitecture/ai-engineering-architecture.md)** — New pages from AI Engineering (Chip Huyen, O'Reilly): AI Engineering overview, AI-as-a-Judge, and AI Engineering Reference Architecture. Source: [AI Engineering, O'Reilly](raw/AIEngineering.pdf)
+- **[Concepts](Concepts/ai-engineering.md) / [Evaluation](EvaluationFrameworks/ai-as-judge.md) / [Architecture](ReferenceArchitecture/ai-engineering-architecture.md)** — New pages from AI Engineering (Chip Huyen, O'Reilly): AI Engineering overview, AI-as-a-Judge, and AI Engineering Reference Architecture. Source: *AI Engineering* — Chip Huyen, O'Reilly (PDF, `raw/`)

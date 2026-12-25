@@ -174,7 +174,7 @@ graders:
     max_turns: 10
 ```
 
-Reference benchmarks: [τ-bench](../Benchmarks/agent-benchmarks.md#τ-bench-tau-bench), [τ2-bench](../Benchmarks/agent-benchmarks.md#τ-bench-tau-bench).
+Reference benchmarks: [τ-bench](../Benchmarks/agent-benchmarks.md#tau-bench), [τ2-bench](../Benchmarks/agent-benchmarks.md#tau2-bench).
 
 ### Research Agents
 
