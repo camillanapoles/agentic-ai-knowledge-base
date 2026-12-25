@@ -77,7 +77,15 @@ docs/
 
 raw/                                # Drop source documents here — agent reads, never modifies
 mkdocs.yml                          # Site nav — agent updates when pages are added
+mkdocs-pdf.yml                      # PDF export config — INHERITs mkdocs.yml, no nav edits needed
+requirements-pdf.txt                # Pinned toolchain for the PDF export (mkdocs-with-pdf + WeasyPrint)
+.github/workflows/build-docs-pdf.yml # CI: renders the whole wiki to a downloadable PDF
 ```
+
+**PDF export.** `.github/workflows/build-docs-pdf.yml` renders the entire wiki into a single PDF with
+[`mkdocs-with-pdf`](https://github.com/orzih/mkdocs-with-pdf) (WeasyPrint), uploads it as a build artifact and
+refreshes the public asset on the rolling `docs-pdf` release. Because `mkdocs-pdf.yml` uses `INHERIT: mkdocs.yml`,
+adding a page to the nav is all that is needed — never edit the PDF config just to add content.
 
 ---
 

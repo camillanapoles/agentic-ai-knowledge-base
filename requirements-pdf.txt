@@ -1,0 +1,11 @@
+# Toolchain used ONLY to export the whole knowledge base as a single PDF.
+# Installed by .github/workflows/build-docs-pdf.yml — the HTML site keeps
+# using requirements.txt / docs/requirements.txt.
+#
+# Versions are pinned so the generated PDF stays reproducible.
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mkdocs-with-pdf==0.9.3
+weasyprint==62.3
+qrcode==8.3.1
+pypdf==5.9.0

@@ -8,6 +8,8 @@ A comprehensive, structured knowledge repository consolidating cutting-edge rese
 
 <p align="center">
 <a href="https://agentic-ai.readthedocs.io"><img src="https://img.shields.io/badge/agentic-@readthedocs.io-blue"></a>
+<a href="https://github.com/camillanapoles/agentic-ai-knowledge-base/releases/download/docs-pdf/agentic-ai-knowledge-base.pdf"><img src="https://img.shields.io/badge/download-PDF-EA4AAA?logo=adobeacrobatreader&logoColor=white" alt="Download the full knowledge base as a single PDF"></a>
+<a href="https://github.com/camillanapoles/agentic-ai-knowledge-base/actions/workflows/build-docs-pdf.yml"><img src="https://github.com/camillanapoles/agentic-ai-knowledge-base/actions/workflows/build-docs-pdf.yml/badge.svg" alt="Build Docs PDF"></a>
 </p>
 
 <p align="center">
@@ -246,6 +248,35 @@ Curated hub pages linking to topical content across the knowledge base:
 - Dive into **Concepts** and **Reference Architecture** for theoretical foundations
 - Explore **Evaluation** frameworks and benchmarks
 - Review **Memory Management** and **Context Engineering** for advanced topics
+
+## Download the Full Documentation as PDF
+
+The whole knowledge base is exported as **one searchable PDF** (cover, numbered chapters, table of contents) every time `main` changes.
+
+<p align="center">
+  <a href="https://github.com/camillanapoles/agentic-ai-knowledge-base/releases/download/docs-pdf/agentic-ai-knowledge-base.pdf">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20Download%20the%20latest%20PDF-EA4AAA?style=for-the-badge" alt="Download the latest PDF">
+  </a>
+</p>
+
+| Resource | Where |
+|---|---|
+| **Latest PDF** | [`agentic-ai-knowledge-base.pdf`](https://github.com/camillanapoles/agentic-ai-knowledge-base/releases/download/docs-pdf/agentic-ai-knowledge-base.pdf) — stable link, refreshed on every build |
+| **Run history / manual build** | [Build Docs PDF](https://github.com/camillanapoles/agentic-ai-knowledge-base/actions/workflows/build-docs-pdf.yml) → **Run workflow** |
+| **Per-run artifact** | Actions → *Build Docs PDF* → pick a run → **Artifacts** → `agentic-ai-knowledge-base-pdf` (kept 90 days) |
+
+The PDF is generated with [**mkdocs-with-pdf**](https://github.com/orzih/mkdocs-with-pdf) (WeasyPrint) from [`mkdocs-pdf.yml`](mkdocs-pdf.yml), which `INHERIT`s the navigation, theme and hooks from [`mkdocs.yml`](mkdocs.yml) — so every page added to the nav is automatically included in the PDF. Interactive-only pages (the knowledge graph) are skipped, and Mermaid diagrams render as plain code blocks.
+
+Build it locally:
+
+```bash
+pip install -r requirements-pdf.txt
+ENABLE_PDF_EXPORT=1 mkdocs build -f mkdocs-pdf.yml
+# → site-pdf/pdf/agentic-ai-knowledge-base.pdf
+```
+
+> WeasyPrint needs Pango, Cairo and GDK-PixBuf installed at the OS level.
+> On Debian/Ubuntu: `sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libcairo2 libffi-dev`.
 
 ## Contributing
 
